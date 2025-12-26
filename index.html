@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زيادة لايكات فري فاير</title>
+    <style>
+        :root {
+            --primary: #ff4500;
+            --secondary: #1a1a2e;
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            color: var(--text);
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: #16213e;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border: 1px solid var(--primary);
+        }
+        h2 { color: var(--primary); }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-insta {
+            background: #e1306c;
+            margin-top: 10px;
+            display: block;
+            text-decoration: none;
+            border-radius: 5px;
+            padding: 10px;
+            color: white;
+        }
+        /* لوحة التحكم */
+        #adminPanel {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #0f3460;
+            border: 1px dashed white;
+        }
+        .coupon-list { text-align: right; font-size: 0.9em; }
+        .coupon-item { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .delete-btn { color: red; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>لايكات فري فاير 🔥</h2>
+    <p>أدخل الآيدي والكوبون للحصول على 5000 لايك</p>
+    
+    <input type="text" id="playerID" placeholder="أدخل ID اللاعب">
+    <input type="text" id="couponInput" placeholder="أدخل الكوبون">
+    
+    <button onclick="checkCoupon()">تفعيل وزيادة اللايكات</button>
+
+    <a href="https://instagram.com/d09_l7" target="_blank" class="btn-insta">شراء كوبونات من @d09_l7</a>
+
+    <div id="adminPanel">
+        <h3>لوحة التحكم ⚙️</h3>
+        <input type="text" id="newCoupon" placeholder="كوبون جديد">
+        <button onclick="addCoupon()" style="background: green;">إضافة كوبون</button>
+        <div class="coupon-list" id="couponList">
+            </div>
+    </div>
+</div>
+
+<script>
+    // قاعدة بيانات الكوبونات (تخزين محلي)
+    let coupons = JSON.parse(localStorage.getItem('myCoupons')) || ["WELCOME"];
+
+    function updateAdminList() {
+        const listDiv = document.getElementById('couponList');
+        listDiv.innerHTML = "<h4>الكوبونات الحالية:</h4>";
+        coupons.forEach((c, index) => {
+            listDiv.innerHTML += `
+                <div class="coupon-item">
+                    <span>${c}</span>
+                    <span class="delete-btn" onclick="deleteCoupon(${index})">حذف</span>
+                </div>`;
+        });
+        localStorage.setItem('myCoupons', JSON.stringify(coupons));
+    }
+
+    function checkCoupon() {
+        const input = document.getElementById('couponInput').value;
+        const playerID = document.getElementById('playerID').value;
+
+        if (input === "2026") {
+            document.getElementById('adminPanel').style.display = 'block';
+            alert("تم الدخول للوحة التحكم!");
+            updateAdminList();
+            return;
+        }
+
+        if (playerID === "") {
+            alert("يرجى إدخال ID اللاعب أولاً!");
+            return;
+        }
+
+        if (coupons.includes(input)) {
+            alert("تم تفعيل الكوبون! جاري إرسال 5000 لايك لـ " + playerID);
+        } else {
+            alert("الكوبون خاطئ أو منتهي! تواصل مع @d09_l7");
+        }
+    }
+
+    function addCoupon() {
+        const newC = document.getElementById('newCoupon').value;
+        if (newC) {
+            coupons.push(newC);
+            updateAdminList();
+            document.getElementById('newCoupon').value = "";
+            alert("تمت الإضافة!");
+        }
+    }
+
+    function deleteCoupon(index) {
+        coupons.splice(index, 1);
+        updateAdminList();
+    }
+</script>
+
+</body>
+</html>
